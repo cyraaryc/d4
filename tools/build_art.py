@@ -96,6 +96,8 @@ def make_materials():
         "s": pbr_material("Stone", "#9e9883", roughness=0.85),
         "t": pbr_material("Moss", "#6f8558", roughness=0.9),
         "w": pbr_material("Brick", "#6b4d3d", roughness=0.9),
+        "r": pbr_material("Blanket Red", "#c62828", roughness=0.9),
+        "c": pbr_material("Blanket White", "#f5f0e6", roughness=0.9),
     })
 
 
@@ -122,18 +124,22 @@ def voxels(bm, layers, below_ground=0):
                 for face in {f for v in cube["verts"] for f in v.link_faces}:
                     face.material_index = PALETTE[char]
 
-
 def build_head(bm):
     voxels(bm, ["""
+        ....
+        .##.
+        .##.
+        .##.
+        """, """
         .##.
         ####
         ####
         .##.
         """, """
         ....
+        .##.
         e##e
-        .##.
-        .##.
+        ....
         """, """
         ....
         ....
@@ -141,47 +147,62 @@ def build_head(bm):
         ....
         """])
 
-
 def build_straight(bm):
     voxels(bm, ["""
         .##.
+        ####
+        ####
         .##.
+        """, """
         .##.
+        ####
+        ####
         .##.
         """, """
         ....
-        .*..
+        .**.
         ....
-        .*..
+        ....
         """])
-
 
 def build_turn(bm):
     voxels(bm, ["""
         ....
-        .###
+        ..##
         .###
         .##.
+        """, """
+        ....
+        ..##
+        .###
+        .##.
+        """, """
+        ....
+        .**.
+        ....
+        ....
         """])
-
-
+    
 def build_tail(bm):
     voxels(bm, ["""
+        .##.
+        ####
+        .##.
+        ..#.
+        """, """
         .##.
         .##.
         ..#.
         ..o.
         """])
-
-
+    
 def build_floor(bm):
     voxels(bm, ["""
-        ssst
-        stss
-        ssss
-        tsss
+        cccc
+        cccc
+        cccc
+        cccc
         """], below_ground=1)
-
 
 def build_wall(bm):
     voxels(bm, ["""

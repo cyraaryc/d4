@@ -63,4 +63,4 @@ versions we run (Godot 4.7, Blender 5.2). Add a row when a decision depends on o
 
 | Claim | Source (link) | How we checked it |
 | --- | --- | --- |
-| _what the tool does_ | _manual page or source file_ | _what we ran or looked at_ |
+| The glTF exporter uses the node's base color as the exported material's base color | https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html | Checked that exported colors behaved as expected with 'deno task art' and 'deno task kit' |
