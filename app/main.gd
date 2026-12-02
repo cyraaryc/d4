@@ -15,6 +15,9 @@ const DIRECTIONS := {
 var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
+var food_mesh := MeshInstance3D.new()
+var score_label := Label.new()
+var score_layer := CanvasLayer.new()
 var camera := Camera3D.new()
 var _clock := 0.0
 
@@ -22,6 +25,18 @@ var _clock := 0.0
 func _ready() -> void:
 	meshes = Stage.load_kit()
 	_build_stage()
+
+	food_mesh.mesh = meshes["food"]
+	add_child(food_mesh)
+
+	score_layer.layer = 1
+	add_child(score_layer)
+
+	score_label.text = "Score: 0"
+	score_label.position = Vector2(24, 24)
+	score_label.add_theme_font_size_override("font_size", 20)
+
+	score_layer.add_child(score_label)
 	_draw_dragon()
 
 
@@ -71,6 +86,9 @@ func _draw_dragon() -> void:
 		segment.mesh = meshes[Kit.Piece.keys()[placed[i][0]].to_lower()]
 		segment.position = _center(cell)
 		segment.rotation.y = placed[i][1] * PI / 2
+
+	food_mesh.position = _center(session.food)
+	score_label.text = "Score: %d" % session.score
 
 
 func _center(cell: Vector2i) -> Vector3:
