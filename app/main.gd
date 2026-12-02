@@ -16,6 +16,7 @@ var session := Session.new(GRID)
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var food_mesh := MeshInstance3D.new()
+var game_over_label := Label.new()
 var score_label := Label.new()
 var score_layer := CanvasLayer.new()
 var camera := Camera3D.new()
@@ -37,22 +38,47 @@ func _ready() -> void:
 	score_label.add_theme_font_size_override("font_size", 20)
 
 	score_layer.add_child(score_label)
+
+	game_over_label.text = ""
+	game_over_label.visible = false
+	game_over_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	game_over_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	game_over_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	game_over_label.add_theme_font_size_override("font_size", 32)
+	game_over_label.add_theme_color_override("font_color", Color.WHITE)
+	game_over_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	game_over_label.add_theme_constant_override("outline_size", 8)
+
+	score_layer.add_child(game_over_label)
+
 	_draw_dragon()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
 func _unhandled_input(event: InputEvent) -> void:
+	if session.ended:
+		if event is InputEventKey and event.pressed and not event.echo:
+			if event.keycode == KEY_R:
+				_restart()
+		return
+
 	for action in DIRECTIONS:
 		if event.is_action_pressed(action):
-			session.dragon.turn(DIRECTIONS[action])
+			session.turn(DIRECTIONS[action])
 
 
 func _process(delta: float) -> void:
 	_clock += delta
+
 	while _clock >= TICK_SECONDS:
 		_clock -= TICK_SECONDS
 		session.tick()
 		_draw_dragon()
+
+		if session.ended:
+			game_over_label.text = "GAME OVER\nScore: %d\nPress R to restart" % session.score
+			game_over_label.visible = true
+
 	_follow(delta)
 
 
@@ -93,3 +119,12 @@ func _draw_dragon() -> void:
 
 func _center(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + 0.5, 0, cell.y + 0.5)
+
+
+func _restart() -> void:
+	session = Session.new(GRID)
+	_clock = 0.0
+
+	game_over_label.visible = false
+
+	_draw_dragon()

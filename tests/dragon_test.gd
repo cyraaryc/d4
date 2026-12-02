@@ -24,8 +24,13 @@ func test_two_quick_turns_apply_on_successive_ticks() -> void:
 	assert_eq(dragon.heading, Vector2i.LEFT)
 
 
-func test_wraps_at_the_edge() -> void:
+func test_does_not_wrap_at_the_edge() -> void:
 	var dragon := Dragon.new(Vector2i(10, 10))
-	for i in 5:
-		dragon.tick()
-	assert_eq(dragon.body[0], Vector2i(0, 5))
+
+	dragon.body.clear()
+	dragon.body.append(Vector2i(9, 5))
+	dragon.heading = Vector2i.RIGHT
+
+	dragon.tick()
+
+	assert_eq(dragon.body[0], Vector2i(10, 5))
