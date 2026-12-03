@@ -18,9 +18,6 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 
 ## Words we use
 
-Each word your project uses, what it means, and where it lives in code. A few are
-already here from the starter; keep them accurate as you change things.
-
 | Word | Meaning | In code |
 | --- | --- | --- |
 | cell | one square of the grid | `Vector2i` |
@@ -29,11 +26,12 @@ already here from the starter; keep them accurate as you change things.
 | tile kind | what a cell is made of, such as `floor` or `wall` | `Board.TILES`, `TILES` in `tools/build_art.py` |
 | piece | one model in the kit: head, straight, turn, tail | `Kit.Piece`, `PIECES` in `tools/build_art.py` |
 | food | dragonfruit that the dragon eats: one fruit makes the dragon grow by one segment and adds one point to score | `Session.food`, `Session.tick()` |
+| powerup | Effect that can apply to the game state to effect gameplay, applied via powerup class |
+| levels | .txt files that are loaded by main.gd from level |
+
 
 ## Where things live
-
-_Where do the rules live, where does drawing happen, and how does an event get from
-one to the other in your project?_
+Rules are in core/ , Drawing is in app/, events are handled in main.gd with session.tick
 
 ## Adding a tile kind
 
@@ -41,26 +39,17 @@ _The steps a teammate would follow, naming your actual files._
 
 ## Patterns, and what they bought us
 
-_Each pattern you used on purpose, where it is, and what it made easier (or harder).
-Where a SOLID principle explains why it helped (for example, open/closed: a new tile
-kind or powerup is added, not edited in), say which one._
+Command queue pattern bought us a way to handle inputs. 
+Solid principles bought powerup  class structure, via open/closed structure, which means you can add powerups can be extended while session in closed for modification. 
 
 ## One idea we carried over
 
-_Pick one idea you used earlier this quarter in TypeScript (for example a Command queue,
-a core kept apart from the framework, data-driven content, or a boundary gate) and
-describe its transfer at three levels:_
-
-- _**The problem:** what goes wrong without it, in any engine or language._
-- _**The practice:** what we do about it, the same here as in our TypeScript Demos._
-- _**The mechanism:** how Godot, GDScript, or Blender does it, and what changed from
-  TypeScript (what got easier, what got harder, what we had to give up)._
+This project use Command queue. This is done via dragon._turns, which is an array that tick pops. This mean each tick only handles one input at a time, and follows the command queue structure.
 
 ## Sources we relied on
 
-Claims about how Godot or Blender behaves, checked against the documentation for the
-versions we run (Godot 4.7, Blender 5.2). Add a row when a decision depends on one.
+File paths have to be hard coded in instead of refactored out of the structure when creating buttons, as certain commands work locally like diraccess but don't work when the file structure changes via exporting.
 
 | Claim | Source (link) | How we checked it |
-| --- | --- | --- |
+| DirAccess command can fail after exporting godot project | "Keep in mind that file names may change or be remapped after export. If you want to see the actual resource file list as it appears in the editor, use ResourceLoader.list_directory() instead." "https://docs.godotengine.org/en/stable/classes/class_diraccess.html"| Avoided this and hardcoded file paths |
 | The glTF exporter uses the node's base color as the exported material's base color | https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html | Checked that exported colors behaved as expected with 'deno task art' and 'deno task kit' |
