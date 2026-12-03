@@ -23,7 +23,11 @@ var camera := Camera3D.new()
 var button_layer := CanvasLayer.new()
 var button_box := VBoxContainer.new()
 var _clock := 0.0
-
+const LEVEL_PATHS := [
+	"res://levels/1.txt",
+	"res://levels/2.txt",
+	"res://levels/3.txt",
+]
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
@@ -185,11 +189,5 @@ func _load_level(path: String) -> void:
 	_build_stage()
 	_draw_dragon()
 
-
 func _level_paths() -> Array[String]:
-	var paths: Array[String] = []
-	for name in DirAccess.get_files_at("res://levels/"):
-		if name.ends_with(".txt"):
-			paths.append("res://levels/" + name)
-	paths.sort()
-	return paths
+	return LEVEL_PATHS
