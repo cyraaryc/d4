@@ -35,7 +35,7 @@ Rules are in core/ , Drawing is in app/, events are handled in main.gd with sess
 
 ## Adding a tile kind
 
-_The steps a teammate would follow, naming your actual files._
+You can add a tile kind by adding its rules to board.tiles in board.gs, then building it in build art for it. You then add it to a level by adding it to the legend with its on symbol then adding its charcter to level.gd as well.
 
 ## Patterns, and what they bought us
 
