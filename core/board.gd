@@ -25,6 +25,12 @@ static func bordered(grid_size: Vector2i) -> Board:
 	return board
 
 
+static func from_file(path: String) -> Board:
+	if not FileAccess.file_exists(path):
+		return Board.bordered(Vector2i(20, 20))
+	return Level.from_text(FileAccess.get_file_as_string(path))
+
+
 func kind_at(cell: Vector2i) -> String:
 	return tiles.get(cell, "wall")  # off the board counts as wall
 

@@ -16,9 +16,18 @@ var ended := false
 
 
 func _init(grid_size: Vector2i) -> void:
-	board = Board.bordered(grid_size)
-	dragon = Dragon.new(grid_size)
+	_setup(Board.bordered(grid_size))
 
+
+static func new_level(path: String) -> Session:
+	var session := Session.new(Vector2i(4, 4))
+	session._setup(Board.from_file(path))
+	return session
+
+
+func _setup(b: Board) -> void:
+	board = b
+	dragon = Dragon.new(board.size)
 	rng.seed = 12345
 	food = _random_food_cell()
 
@@ -51,14 +60,15 @@ func tick() -> void:
 
 
 func _random_food_cell() -> Vector2i:
-	while true:
+	for _attempt in 1000:
 		var cell := Vector2i(
 			rng.randi_range(1, board.size.x - 2), rng.randi_range(1, board.size.y - 2)
 		)
-
-		if cell not in dragon.body:
-			return cell
-
+		if board.is_solid(cell):
+			continue
+		if cell in dragon.body:
+			continue
+		return cell
 	return Vector2i.ZERO
 
 

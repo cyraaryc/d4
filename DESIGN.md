@@ -13,8 +13,8 @@ Two items from two different groups (see the D4 guide's "The menu" tab).
 
 | Item | Group | Done when (in your words) |
 | --- | --- | --- |
-| _item_ | _group_ | _what you will be able to show_ |
-| _item_ | _group_ | _what you will be able to show_ |
+| _Levels in Text Files_ | _Language_ | _Levels are able to be added as text without code, there will be 3 levels_ |
+| _Powerups_ | _Systems_ | _There powerups with own classes that effect gameplay_ |
 
 ## Words we use
 

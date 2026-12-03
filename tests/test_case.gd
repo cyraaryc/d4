@@ -17,3 +17,8 @@ func assert_almost_eq(actual: float, expected: float) -> void:
 func assert_true(condition: bool) -> void:
 	if not condition:
 		failures.append("expected true")
+
+
+func assert_false(condition: bool) -> void:
+	if condition:
+		failures.append("expected false")

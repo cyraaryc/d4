@@ -12,7 +12,7 @@ const DIRECTIONS := {
 	"ui_right": Vector2i.RIGHT,
 }
 
-var session := Session.new(GRID)
+var session := Session.new_level("levels/1.txt")
 var meshes := {}  # kit piece name -> Mesh, shared by everything that shows it (Flyweight)
 var segments: Array[MeshInstance3D] = []
 var food_mesh := MeshInstance3D.new()
@@ -122,7 +122,8 @@ func _center(cell: Vector2i) -> Vector3:
 
 
 func _restart() -> void:
-	session = Session.new(GRID)
+	session = Session.new_level("levels/1.txt")
+
 	_clock = 0.0
 
 	game_over_label.visible = false
