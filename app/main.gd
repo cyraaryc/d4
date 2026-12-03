@@ -20,6 +20,8 @@ var game_over_label := Label.new()
 var score_label := Label.new()
 var score_layer := CanvasLayer.new()
 var camera := Camera3D.new()
+var button_layer := CanvasLayer.new()
+var button_box := VBoxContainer.new()
 var _clock := 0.0
 
 
@@ -52,6 +54,7 @@ func _ready() -> void:
 	score_layer.add_child(game_over_label)
 
 	_draw_dragon()
+	_build_buttons()
 
 
 ## Input arrives as events, so even a tap shorter than one frame is never missed.
@@ -69,9 +72,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-
-	while _clock >= TICK_SECONDS:
-		_clock -= TICK_SECONDS
+	var tick_seconds := TICK_SECONDS * session.tick_seconds_multiplier
+	while _clock >= tick_seconds:
+		_clock -= tick_seconds
 		session.tick()
 		_draw_dragon()
 
@@ -129,3 +132,64 @@ func _restart() -> void:
 	game_over_label.visible = false
 
 	_draw_dragon()
+
+
+func _build_buttons() -> void:
+	button_layer.layer = 2
+	add_child(button_layer)
+
+	button_box.position = Vector2(24, 120)
+	button_box.add_theme_constant_override("separation", 6)
+	button_layer.add_child(button_box)
+
+	_add_powerup_button("Fast", "fast")
+	_add_powerup_button("Slow", "slow")
+	_add_powerup_button("Normal", "normal")
+
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 16)
+	button_box.add_child(spacer)
+
+	for path in _level_paths():
+		_add_level_button(path)
+
+
+func _add_powerup_button(label: String, powerup: String) -> void:
+	var button := Button.new()
+	button.focus_mode = Control.FOCUS_NONE
+	button.text = label
+	button.custom_minimum_size = Vector2(140, 36)
+	button.pressed.connect(func() -> void: session.activate_powerup(powerup))
+	button_box.add_child(button)
+
+
+func _add_level_button(path: String) -> void:
+	var button := Button.new()
+	button.focus_mode = Control.FOCUS_NONE
+	button.text = path.get_file().get_basename()
+	button.custom_minimum_size = Vector2(140, 36)
+	button.pressed.connect(func() -> void: _load_level(path))
+	button_box.add_child(button)
+
+
+func _load_level(path: String) -> void:
+	for child in get_children():
+		if child is Stage or child is Camera3D:
+			child.queue_free()
+	camera = Camera3D.new()
+	session = Session.new_level(path)
+	_clock = 0.0
+	game_over_label.visible = false
+	for segment in segments:
+		segment.visible = false
+	_build_stage()
+	_draw_dragon()
+
+
+func _level_paths() -> Array[String]:
+	var paths: Array[String] = []
+	for name in DirAccess.get_files_at("levels/"):
+		if name.ends_with(".txt"):
+			paths.append("levels/" + name)
+	paths.sort()
+	return paths

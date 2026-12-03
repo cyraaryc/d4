@@ -14,6 +14,21 @@ var rng := RandomNumberGenerator.new()
 var started := false
 var ended := false
 
+var powerups := {
+	"fast": Fast.new(),
+	"slow": Slow.new(),
+	"normal": Normal.new(),
+}
+var active_powerup := ""
+var tick_seconds_multiplier := 1.0
+
+
+func activate_powerup(name: String) -> void:
+	if not powerups.has(name):
+		return
+	active_powerup = name
+	powerups[name].apply(self)
+
 
 func _init(grid_size: Vector2i) -> void:
 	_setup(Board.bordered(grid_size))
