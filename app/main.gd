@@ -188,8 +188,8 @@ func _load_level(path: String) -> void:
 
 func _level_paths() -> Array[String]:
 	var paths: Array[String] = []
-	for name in DirAccess.get_files_at("levels/"):
+	for name in DirAccess.get_files_at("res://levels/"):
 		if name.ends_with(".txt"):
-			paths.append("levels/" + name)
+			paths.append("res://levels/" + name)
 	paths.sort()
 	return paths
