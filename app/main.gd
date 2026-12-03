@@ -1,6 +1,11 @@
 ## Engine adapter: keeps the clock, passes keys to the Session, and draws what it holds.
 ## It never decides rules: those live in core/session.gd.
 extends Node3D
+const LEVEL_PATHS := [
+	"res://levels/1.txt",
+	"res://levels/2.txt",
+	"res://levels/3.txt",
+]
 
 const GRID := Vector2i(48, 48)  # your call: bigger grids make the dragon feel finer
 const TICK_SECONDS := 0.1
@@ -23,11 +28,7 @@ var camera := Camera3D.new()
 var button_layer := CanvasLayer.new()
 var button_box := VBoxContainer.new()
 var _clock := 0.0
-const LEVEL_PATHS := [
-	"res://levels/1.txt",
-	"res://levels/2.txt",
-	"res://levels/3.txt",
-]
+
 
 func _ready() -> void:
 	meshes = Stage.load_kit()
@@ -188,6 +189,7 @@ func _load_level(path: String) -> void:
 		segment.visible = false
 	_build_stage()
 	_draw_dragon()
+
 
 func _level_paths() -> Array[String]:
 	return LEVEL_PATHS
