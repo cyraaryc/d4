@@ -27,8 +27,9 @@ var score_layer := CanvasLayer.new()
 var camera := Camera3D.new()
 var button_layer := CanvasLayer.new()
 var button_box := VBoxContainer.new()
-var _clock := 0.0
 var current_level := "levels/1.txt"
+
+var _clock := 0.0
 
 
 func _ready() -> void:
