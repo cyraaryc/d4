@@ -210,7 +210,7 @@ def build_wall(bm):
         wwww
         wwww
         wwww
-        """] * 3)
+        """] * 4)
 
 def build_food(bm):
     voxels(bm, ["""

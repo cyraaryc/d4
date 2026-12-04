@@ -28,6 +28,7 @@ var camera := Camera3D.new()
 var button_layer := CanvasLayer.new()
 var button_box := VBoxContainer.new()
 var _clock := 0.0
+var current_level := "levels/1.txt"
 
 
 func _ready() -> void:
@@ -130,7 +131,7 @@ func _center(cell: Vector2i) -> Vector3:
 
 
 func _restart() -> void:
-	session = Session.new_level("levels/1.txt")
+	session = Session.new_level(current_level)
 
 	_clock = 0.0
 
@@ -187,6 +188,7 @@ func _load_level(path: String) -> void:
 	game_over_label.visible = false
 	for segment in segments:
 		segment.visible = false
+	current_level = path
 	_build_stage()
 	_draw_dragon()
 
